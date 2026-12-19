@@ -1,0 +1,23 @@
+id: SIEM-AUTH-003
+title: Repeated MFA Push Rejections (MFA Fatigue)
+status: stable
+severity: MEDIUM
+logsource:
+  category: auth
+  service: identity_provider
+mitre:
+  tactic: Credential Access
+  technique_id: T1621
+detection:
+  conditions:
+    - field: event_type
+      operator: equals
+      value: mfa_push_denied
+  aggregation:
+    mode: count
+    group_by: username
+    threshold: 6
+    timeframe_minutes: 5
+falsepositives:
+  - Repeated user retries after accidental prompt dismissal
+remediation: Suspend active sessions for the account, reset primary credentials, and enforce number-matching MFA.

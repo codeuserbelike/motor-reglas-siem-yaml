@@ -1,0 +1,114 @@
+{
+  "total_events": 8000,
+  "total_rules": 6,
+  "total_alerts": 33,
+  "events_by_logsource": {
+    "auth": 3247,
+    "cloudtrail": 1743,
+    "dns": 3010
+  },
+  "alerts_by_severity": {
+    "CRITICAL": 7,
+    "HIGH": 22,
+    "MEDIUM": 4,
+    "LOW": 0
+  },
+  "evaluation": {
+    "true_positive_events": 83,
+    "false_positive_events": 0,
+    "false_negative_events": 0,
+    "true_negative_events": 7917,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "mitre_tactics": {
+    "Persistence": {
+      "rules_count": 2,
+      "alerts_count": 10,
+      "techniques": [
+        "T1078",
+        "T1098"
+      ]
+    },
+    "Credential Access": {
+      "rules_count": 2,
+      "alerts_count": 8,
+      "techniques": [
+        "T1621",
+        "T1110"
+      ]
+    },
+    "Defense Evasion": {
+      "rules_count": 2,
+      "alerts_count": 15,
+      "techniques": [
+        "T1562",
+        "T1071"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "SIEM-CT-001",
+      "title": "CloudTrail Audit Logging Disabled or Deleted",
+      "severity": "CRITICAL",
+      "logsource": "cloudtrail",
+      "tactic": "Defense Evasion",
+      "technique_id": "T1562",
+      "type": "stateless",
+      "alert_count": 3
+    },
+    {
+      "rule_id": "SIEM-CT-002",
+      "title": "IAM Administrative Policy Attached to User",
+      "severity": "CRITICAL",
+      "logsource": "cloudtrail",
+      "tactic": "Persistence",
+      "technique_id": "T1098",
+      "type": "stateless",
+      "alert_count": 4
+    },
+    {
+      "rule_id": "SIEM-AUTH-001",
+      "title": "Anomalous Geo-Velocity Login from High-Risk ASN",
+      "severity": "HIGH",
+      "logsource": "auth",
+      "tactic": "Persistence",
+      "technique_id": "T1078",
+      "type": "stateless",
+      "alert_count": 6
+    },
+    {
+      "rule_id": "SIEM-AUTH-002",
+      "title": "Multi-Account Password Spraying Activity",
+      "severity": "HIGH",
+      "logsource": "auth",
+      "tactic": "Credential Access",
+      "technique_id": "T1110",
+      "type": "stateful",
+      "alert_count": 4
+    },
+    {
+      "rule_id": "SIEM-DNS-001",
+      "title": "High-Entropy Long Subdomain DNS Query",
+      "severity": "HIGH",
+      "logsource": "dns",
+      "tactic": "Defense Evasion",
+      "technique_id": "T1071",
+      "type": "stateless",
+      "alert_count": 12
+    },
+    {
+      "rule_id": "SIEM-AUTH-003",
+      "title": "Repeated MFA Push Rejections (MFA Fatigue)",
+      "severity": "MEDIUM",
+      "logsource": "auth",
+      "tactic": "Credential Access",
+      "technique_id": "T1621",
+      "type": "stateful",
+      "alert_count": 4
+    }
+  ]
+}

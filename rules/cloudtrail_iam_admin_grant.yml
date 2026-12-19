@@ -1,0 +1,23 @@
+id: SIEM-CT-002
+title: IAM Administrative Policy Attached to User
+status: stable
+severity: CRITICAL
+logsource:
+  category: cloudtrail
+  service: aws_iam
+mitre:
+  tactic: Persistence
+  technique_id: T1098
+detection:
+  conditions:
+    - field: event_name
+      operator: in
+      value:
+        - AttachUserPolicy
+        - PutUserPolicy
+    - field: policy_arn
+      operator: contains
+      value: AdministratorAccess
+falsepositives:
+  - Approved break-glass elevation documented in change management
+remediation: Detach the administrative policy, audit recent actor actions, and enforce least-privilege roles.

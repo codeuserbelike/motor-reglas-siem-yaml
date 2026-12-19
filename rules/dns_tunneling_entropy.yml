@@ -1,0 +1,27 @@
+id: SIEM-DNS-001
+title: High-Entropy Long Subdomain DNS Query
+status: stable
+severity: HIGH
+logsource:
+  category: dns
+  service: proxy_dns
+mitre:
+  tactic: Defense Evasion
+  technique_id: T1071
+detection:
+  conditions:
+    - field: query_domain
+      operator: endswith
+      value: ".example"
+    - field: query_domain
+      operator: regex
+      value: "^[a-z0-9]{24,}\\."
+    - field: query_length
+      operator: gt
+      value: 55
+    - field: subdomain_entropy
+      operator: gt
+      value: 3.8
+falsepositives:
+  - Security scanners or CDN endpoints using long encoded subdomains
+remediation: Sinkhole the suspicious parent domain at the DNS resolver and isolate the originating endpoint.

@@ -1,0 +1,20 @@
+id: SIEM-CT-001
+title: CloudTrail Audit Logging Disabled or Deleted
+status: stable
+severity: CRITICAL
+logsource:
+  category: cloudtrail
+  service: aws_cloudtrail
+mitre:
+  tactic: Defense Evasion
+  technique_id: T1562
+detection:
+  conditions:
+    - field: event_name
+      operator: in
+      value:
+        - StopLogging
+        - DeleteTrail
+falsepositives:
+  - Planned infrastructure teardown by authorized cloud engineering teams
+remediation: Re-enable CloudTrail immediately, rotate actor credentials, and restrict trail modification policies.

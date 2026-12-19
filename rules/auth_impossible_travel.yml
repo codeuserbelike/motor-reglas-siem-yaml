@@ -1,0 +1,24 @@
+id: SIEM-AUTH-001
+title: Anomalous Geo-Velocity Login from High-Risk ASN
+status: stable
+severity: HIGH
+logsource:
+  category: auth
+  service: identity_provider
+mitre:
+  tactic: Persistence
+  technique_id: T1078
+detection:
+  conditions:
+    - field: event_type
+      operator: equals
+      value: login_success
+    - field: geo_velocity_kmh
+      operator: gt
+      value: 900
+    - field: asn_risk
+      operator: equals
+      value: high
+falsepositives:
+  - Unregistered corporate VPN exit nodes during travel
+remediation: Revoke active user tokens, validate travel status with the user, and require MFA re-authentication.
