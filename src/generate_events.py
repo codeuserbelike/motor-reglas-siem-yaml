@@ -203,14 +203,14 @@ def generate_synthetic_events(
             },
         )
 
-    # SIEM-AUTH-003: MFA push fatigue bursts (4 bursts x 7-8 denials = 30 events)
-    mfa_bursts = [
+    # SIEM-AUTH-003: Push notification fatigue bursts (4 bursts x 7-8 denials = 30 events)
+    push_fatigue_bursts = [
         (210, "ana.gomez", "203.0.113.71", 7),
         (620, "luis.castro", "203.0.113.72", 8),
         (985, "paula.reyes", "198.51.100.73", 7),
         (1340, "jorge.silva", "203.0.113.74", 8),
     ]
-    for start_min, user, src_ip, count in mfa_bursts:
+    for start_min, user, src_ip, count in push_fatigue_bursts:
         for idx in range(count):
             add_event(
                 BASE_TIME + timedelta(minutes=start_min, seconds=idx * 25),
